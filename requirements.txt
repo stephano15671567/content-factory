@@ -1,6 +1,6 @@
 google-generativeai
 moviepy
-elevenlabs
+edge-tts
 python-dotenv
 yt-dlp
 requests

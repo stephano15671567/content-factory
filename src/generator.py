@@ -1,21 +1,32 @@
 import asyncio
 import edge_tts
+import os
 from config.settings import PROCESSED_DATA_PATH
 
-async def create_voiceover_free(text, output_filename):
-    print("🎙️ Generando locución gratuita (Edge-TTS)...")
+async def generate_audio(text, filename):
+    """
+    Genera un archivo de audio MP3 a partir de texto usando Microsoft Edge TTS.
+    """
+    output_path = os.path.join(PROCESSED_DATA_PATH, filename)
     
-    # "es-ES-AlvaroNeural" es una voz de hombre muy buena
-    # "es-MX-DaliaNeural" es una voz de mujer muy clara
-    voice = "es-ES-AlvaroNeural" 
+    # Voces recomendadas: 
+    # es-ES-AlvaroNeural (Hombre, España)
+    # es-MX-DaliaNeural (Mujer, México)
+    # es-CL-LorenzoNeural (Hombre, Chile) -> ¡Prueba esta!
+    voice = "es-CL-LorenzoNeural" 
     
-    communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(output_filename)
-    print(f"✅ Audio guardado en: {output_filename}")
+    print(f"🎙️ Generando voz ({voice})...")
+    
+    try:
+        communicate = edge_tts.Communicate(text, voice)
+        await communicate.save(output_path)
+        print(f"✅ Audio guardado exitosamente en: {output_path}")
+        return output_path
+    except Exception as e:
+        print(f"❌ Error al generar audio: {e}")
+        return None
 
 if __name__ == "__main__":
-    # Para probar este script
-    TEXTO_PRUEBA = "Este es un audio generado totalmente gratis para mi canal de ciencia."
-    OUTPUT = f"{PROCESSED_DATA_PATH}/test_gratis.mp3"
-    
-    asyncio.run(create_voiceover_free(TEXTO_PRUEBA, OUTPUT))
+    # Test rápido de funcionamiento
+    SAMPLE_TEXT = "Hola, estoy probando el motor de audio gratuito de mi fábrica de contenido."
+    asyncio.run(generate_audio(SAMPLE_TEXT, "test_final.mp3"))
