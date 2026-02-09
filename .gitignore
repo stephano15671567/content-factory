@@ -1,0 +1,7 @@
+venv/
+data/
+config/settings.py
+__pycache__/
+*.mp4
+*.mp3
+.env
